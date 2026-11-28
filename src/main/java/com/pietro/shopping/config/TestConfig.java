@@ -1,6 +1,8 @@
 package com.pietro.shopping.config;
 
+import com.pietro.shopping.entities.Order;
 import com.pietro.shopping.entities.User;
+import com.pietro.shopping.repositories.OrderRepository;
 import com.pietro.shopping.repositories.UserRepository;
 import com.pietro.shopping.services.UserService;
 import org.jspecify.annotations.NonNull;
@@ -9,6 +11,7 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
 
+import java.time.Instant;
 import java.util.Arrays;
 
 @Configuration()
@@ -17,7 +20,9 @@ public class TestConfig implements CommandLineRunner {
 
     @Autowired
     private UserRepository  userRepository;
-    private UserService service;
+
+    @Autowired
+    private OrderRepository orderRepository;
 
     @Override
     public void run(String ... args) throws Exception {
@@ -25,7 +30,12 @@ public class TestConfig implements CommandLineRunner {
         User u2 = new User(null, "Alex Green", "alex@gmail.com",
                            "977777777", "123456");
 
+        Order o1 = new Order(null, Instant.parse("2026-11-28T08:33:07Z"),u1);
+        Order o2 = new Order(null, Instant.parse("2026-11-28T08:33:09Z"),u2);
+        Order o3 = new Order(null, Instant.parse("2026-11-28T08:33:10Z"),u1);
+
         userRepository.saveAll(Arrays.asList(u1, u2));
+        orderRepository.saveAll(Arrays.asList(o1,o2,o3));
 
 
     }
