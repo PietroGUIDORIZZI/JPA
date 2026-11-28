@@ -1,7 +1,6 @@
 package com.pietro.shopping.entities;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.pietro.shopping.entities.enums.OrderStatus;
 import jakarta.persistence.*;
 
@@ -36,6 +35,7 @@ public class Order implements Serializable {
         setOrderStatus(orderStatus);
         this.client = client;
     }
+
 
     public Long getId() {
         return id;
