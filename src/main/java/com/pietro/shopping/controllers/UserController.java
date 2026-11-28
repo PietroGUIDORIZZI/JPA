@@ -1,4 +1,4 @@
-package com.pietro.shopping.resources;
+package com.pietro.shopping.controllers;
 
 import com.pietro.shopping.entities.User;
 import com.pietro.shopping.services.UserService;
@@ -13,7 +13,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping(value = "/users")
-public class UserResource {
+public class UserController {
 
     @Autowired
     private UserService service;
@@ -21,14 +21,15 @@ public class UserResource {
     @GetMapping
     public ResponseEntity<List<User>> findAll() {
         List<User> list = service.findAll();
-        return ResponseEntity.ok().body(list);
+        return ResponseEntity.ok()
+                .body(list);
     }
 
-    @GetMapping(value="/{id}")
-    public ResponseEntity<User> findById(@PathVariable Long id){
+    @GetMapping(value = "/{id}")
+    public ResponseEntity<User> findById(@PathVariable Long id) {
         User user = service.findById(id);
-        return ResponseEntity.ok().body(user);
+        return ResponseEntity.ok()
+                .body(user);
     }
-
 
 }
